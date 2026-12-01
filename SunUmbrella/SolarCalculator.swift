@@ -49,6 +49,8 @@ enum SolarCalculator {
         let components = cal.dateComponents(in: tz, from: date)
         let minutesOfDay = Double((components.hour ?? 0) * 60 + (components.minute ?? 0))
             + Double(components.second ?? 0) / 60.0
+        // tzOffsetMinutes is already in minutes (secondsFromGMT / 60),
+        // so it must NOT be multiplied by 60 again here.
         let tzOffsetMinutes = Double(tz.secondsFromGMT(for: date)) / 60.0
         var trueSolarTime = (minutesOfDay + eqOfTime + 4 * longitude - tzOffsetMinutes)
             .truncatingRemainder(dividingBy: 1440)
