@@ -101,7 +101,7 @@ struct ContentView: View {
         .onReceive(timer) { newNow in
             if !isPreviewing { now = newNow }
         }
-        .onChange(of: previewOffsetMinutes) { value in
+        .onChange(of: previewOffsetMinutes) { _, value in
             isPreviewing = value > 0
         }
     }
