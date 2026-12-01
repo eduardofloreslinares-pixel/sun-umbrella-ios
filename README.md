@@ -47,3 +47,72 @@ destination, and press Run. iOS 17.0+.
 - `SunUmbrella/SolarCalculator.swift` — NOAA solar position algorithm
 - `SunUmbrella/LocationManager.swift` — CoreLocation latitude/longitude/heading
 - `.github/workflows/build-ipa.yml` — macOS GitHub Actions unsigned IPA build
+
+## ⚠️ One manual step: add the Actions workflow file
+
+The GitHub App used to upload this project is not allowed to create files
+under `.github/workflows/` (GitHub requires the `workflows` permission for
+that path), so that one file could not be pushed by the bot. Add it by hand
+— it takes about a minute, and the build starts automatically after:
+
+1. On github.com, open this repo → **Add file → Create new file**.
+2. Name it exactly `.github/workflows/build-ipa.yml`.
+3. Paste the contents below, then **Commit changes** (directly to `main`).
+4. Open the repo's **Actions** tab → the "Build unsigned IPA" run starts
+   automatically → download the `SunUmbrella-unsigned` artifact when it
+   turns green. It contains `SunUmbrella-unsigned.ipa`.
+
+```yaml
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 16
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build unsigned archive
+        run: |
+          xcodebuild -project SunUmbrella.xcodeproj \
+            -scheme SunUmbrella \
+            -sdk iphoneos \
+            -configuration Release \
+            -archivePath build/SunUmbrella.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            archive
+
+      - name: Package unsigned IPA
+        run: |
+          set -e
+          APP_PATH="build/SunUmbrella.xcarchive/Products/Applications/SunUmbrella.app"
+          ls -la "$APP_PATH"
+          rm -rf Payload SunUmbrella-unsigned.ipa
+          mkdir Payload
+          cp -r "$APP_PATH" Payload/
+          # Remove any code signature leftovers so SideStore can sign it itself.
+          rm -rf Payload/SunUmbrella.app/_CodeSignature || true
+          /usr/bin/zip -r SunUmbrella-unsigned.ipa Payload
+          ls -lh SunUmbrella-unsigned.ipa
+          /usr/bin/unzip -l SunUmbrella-unsigned.ipa | head -20
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SunUmbrella-unsigned
+          path: SunUmbrella-unsigned.ipa
+          if-no-files-found: error
+```
