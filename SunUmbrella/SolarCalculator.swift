@@ -50,7 +50,7 @@ enum SolarCalculator {
         let minutesOfDay = Double((components.hour ?? 0) * 60 + (components.minute ?? 0))
             + Double(components.second ?? 0) / 60.0
         let tzOffsetMinutes = Double(tz.secondsFromGMT(for: date)) / 60.0
-        var trueSolarTime = (minutesOfDay + eqOfTime + 4 * longitude - 60 * tzOffsetMinutes)
+        var trueSolarTime = (minutesOfDay + eqOfTime + 4 * longitude - tzOffsetMinutes)
             .truncatingRemainder(dividingBy: 1440)
         if trueSolarTime < 0 { trueSolarTime += 1440 }
 
@@ -101,7 +101,7 @@ enum SolarCalculator {
         guard cosH >= -1, cosH <= 1 else { return (nil, nil, nil) } // polar day/night
 
         let hourAngle = rad2deg(acos(cosH))
-        let solarNoonMinutes = 720 - 4 * longitude - eqOfTime + 60 * tzOffsetMinutes
+        let solarNoonMinutes = 720 - 4 * longitude - eqOfTime + tzOffsetMinutes
         let sunriseMinutes = solarNoonMinutes - hourAngle * 4
         let sunsetMinutes = solarNoonMinutes + hourAngle * 4
 
