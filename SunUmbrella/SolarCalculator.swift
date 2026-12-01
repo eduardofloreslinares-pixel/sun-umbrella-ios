@@ -105,11 +105,11 @@ enum SolarCalculator {
         let sunriseMinutes = solarNoonMinutes - hourAngle * 4
         let sunsetMinutes = solarNoonMinutes + hourAngle * 4
 
-        func date(minutes: Double) -> Date? {
+        func dateAt(minutes: Double) -> Date? {
             startOfDay.addingTimeInterval(minutes * 60)
         }
-        return (date(minutes: sunriseMinutes), date(minutes: sunsetMinutes),
-                date(minutes: solarNoonMinutes))
+        return (dateAt(minutes: sunriseMinutes), dateAt(minutes: sunsetMinutes),
+                dateAt(minutes: solarNoonMinutes))
     }
 
     // MARK: - Helpers
