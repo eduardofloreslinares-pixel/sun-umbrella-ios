@@ -76,6 +76,7 @@
 			buildPhases = (
 				111111111111111111111302 /* Sources */,
 				111111111111111111111301 /* Frameworks */,
+				111111111111111111111304 /* Generate App Icon */,
 				111111111111111111111303 /* Resources */,
 			);
 			buildRules = (
@@ -130,6 +131,24 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		111111111111111111111304 /* Generate App Icon */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Generate App Icon";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "sh \"${SRCROOT}/SunUmbrella/generate-app-icon.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		111111111111111111111302 /* Sources */ = {
