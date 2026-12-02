@@ -12,6 +12,24 @@ jobs:
       - name: Check out
         uses: actions/checkout@v4
 
+      - name: Generate App Icon
+        run: |
+          set -e
+          ICONSET="SunUmbrella/Assets.xcassets/AppIcon.appiconset"
+          mkdir -p "$ICONSET"
+          cat SunUmbrella/AppIconData.part0 SunUmbrella/AppIconData.part1 \
+              SunUmbrella/AppIconData.part2 SunUmbrella/AppIconData.part3 > /tmp/AppIconData.b64
+          if base64 -D -i /tmp/AppIconData.b64 -o "$ICONSET/icon-1024.png" 2>/dev/null; then
+            :
+          else
+            python3 -c "import base64; open('$ICONSET/icon-1024.png', 'wb').write(base64.b64decode(open('/tmp/AppIconData.b64').read()))"
+          fi
+          for s in 20 29 40 58 60 76 80 87 120 152 167 180; do
+            sips -z "$s" "$s" "$ICONSET/icon-1024.png" --out "$ICONSET/icon-$s.png" >/dev/null
+          done
+          ls -lh "$ICONSET"
+          sips -g pixelWidth -g pixelHeight "$ICONSET/icon-1024.png"
+
       - name: Select Xcode 16
         run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer || sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 
