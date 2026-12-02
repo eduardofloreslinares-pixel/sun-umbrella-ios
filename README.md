@@ -1,4 +1,4 @@
-# Sun Umbrella ☀️🌂
+# ¿Dónde está el Sol? ☀️🌂
 
 A tiny, visual sun-position app: a little man with a colourful umbrella stands
 in the centre of the screen. Turn your phone and the scene rotates with your
@@ -32,7 +32,7 @@ is off-screen.
 2. Send the `.ipa` to your iPhone (AirDrop, Files, etc.).
 3. In SideStore, install the `.ipa` (SideStore signs it with your own
    Apple ID, as with any sideloaded app).
-4. Open **Sun Umbrella**, allow location, and turn around to find the sun.
+4. Open **¿Dónde está el Sol?**, allow location, and turn around to find the sun.
 
 ## Build it yourself
 
